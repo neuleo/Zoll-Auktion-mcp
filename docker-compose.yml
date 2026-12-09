@@ -1,0 +1,19 @@
+services:
+  zoll-auktion-mcp:
+    build: .
+    image: zoll-auktion-mcp:latest
+    container_name: zoll-auktion-mcp
+    restart: unless-stopped
+    ports:
+      - "8087:8087"
+    command: ["python", "-m", "src.server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8087"]
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ZOLL_CACHE_DIR=/data/cache
+      # Auf erreichbare Host-IP oder Docker-Service-Namen setzen, damit Hermes' Visual Tool /images/... abrufen kann:
+      - ZOLL_PUBLIC_BASE_URL=http://localhost:8087
+    volumes:
+      - zoll-auktion-data:/data
+
+volumes:
+  zoll-auktion-data:
